@@ -1,0 +1,841 @@
+Project: "অমুর মনে হিমি" — An Interactive Romantic Experience
+
+Act as a senior UI/UX designer, creative frontend developer, motion designer, and software architect.
+
+Your task is to design and develop a beautiful, highly interactive, cinematic, responsive, private romantic website dedicated to someone special.
+
+This is not a generic Valentine's Day website or a basic love-letter landing page. It should feel like a carefully crafted interactive experience, combining cinematic storytelling, cute visual elements, emotional moments, playful interactions, and unexpected surprises.
+
+The entire experience should feel personal, immersive, polished, and memorable.
+
+The website must work beautifully on both mobile phones and desktop computers.
+
+---
+
+1. PROJECT IDENTITY
+
+Website title: অমুর মনে হিমি
+
+Subtitle: A little world, created with countless feelings.
+
+Primary concept: Our Little Movie.
+
+Visual direction:
+
+- Cinematic
+- Cute
+- Dreamy
+- Romantic
+- Playful
+- Emotional
+- Interactive
+
+Target audience: One special person.
+
+Primary language: Bengali (Bangla).
+
+English may be used for small decorative subtitles, chapter labels, and cinematic captions.
+
+All important messages, buttons, instructions, and personal content should primarily be in natural, beautiful Bengali.
+
+Supported devices:
+
+- Android and iOS smartphones.
+- Windows, macOS, and Linux desktop browsers.
+- Tablets.
+
+Build mobile-first, then enhance the experience for larger screens.
+
+---
+
+2. DESIGN SYSTEM
+
+Color Palette
+
+Use a harmonious combination of midnight blue, lavender, pastel pink, warm cream, and subtle golden accents.
+
+Suggested colors:
+
+- Midnight: #17182D
+- Lavender: #7772A9
+- Blush Pink: #F4BFCB
+- Warm Cream: #F7E9D8
+- Warm Gold: #F5C982
+- Deep Purple: #29233E
+- Soft White: #F8F4F7
+
+Avoid excessive bright pink, oversaturated gradients, and childish visual styling.
+
+Typography
+
+Use:
+
+- Cormorant Garamond or Playfair Display for elegant headings.
+- DM Sans or Inter for interface elements.
+- Caveat for handwritten-style decorative messages.
+- Hind Siliguri or Noto Sans Bengali for Bengali content.
+
+Make sure Bengali typography renders correctly on every supported device.
+
+Visual Elements
+
+Use:
+
+- Soft glowing lights.
+- Floating hearts.
+- Tiny stars.
+- Gentle particles.
+- Film grain.
+- Polaroid photographs.
+- Animated flowers.
+- Soft gradients.
+- Cinematic transitions.
+- Subtle shadows.
+- Rounded cards.
+- Elegant spacing.
+
+Maintain a consistent design language throughout the website.
+
+Do not make every section look identical.
+
+---
+
+3. GLOBAL ANIMATION SYSTEM
+
+The entire website must use a consistent fade-based transition system.
+
+Initial website loading:
+
+1. Start with a black screen.
+2. Gradually fade in the background.
+3. Fade in decorative elements.
+4. Fade in headings and text.
+5. Fade in interactive controls.
+
+Use staggered animations for elements.
+
+Suggested transition duration:
+
+- Small UI elements: 250–450ms.
+- Scene transitions: 600–900ms.
+- Cinematic opening: 1500–2500ms.
+
+Use smooth easing curves.
+
+Avoid excessive animation or unnecessary motion.
+
+All scene transitions should feel consistent.
+
+Implement reusable animation functions rather than writing separate transition logic for every element.
+
+Support prefers-reduced-motion.
+
+---
+
+4. COMPLETE USER EXPERIENCE
+
+The website must follow this sequence.
+
+SCENE 00 — CINEMATIC OPENING
+
+Create a full-screen introductory experience.
+
+Visuals:
+
+- Dark dreamy background.
+- Soft lavender and pink gradients.
+- Floating stars.
+- Subtle glowing particles.
+- Gentle cinematic atmosphere.
+
+Display this message:
+
+"A little something, from someone who thinks about you..."
+
+Then show:
+
+"Let's Begin ♡"
+
+When the user clicks the button:
+
+- Start a gentle zoom animation.
+- Fade out the introductory screen.
+- Transition into the identity verification screen.
+
+No navigation bar should appear initially.
+
+SCENE 01 — IDENTITY VERIFICATION
+
+Display the following Bengali text exactly:
+
+"এটা অমুর মন,
+যেকেউ ঢুকতে পারবে না।
+আগে বলো তুমি কে?"
+
+Create an elegant input field.
+
+Placeholder:
+"তোমার নাম লিখো..."
+
+Button:
+"প্রবেশ করো"
+
+Accepted names:
+
+- Ador
+- Mariya
+- Camelia
+- Frangipani
+- Himi
+
+Validation requirements:
+
+- Case-insensitive matching.
+- Trim leading and trailing whitespace.
+- Ignore accidental extra spaces.
+- Reject all other names.
+
+If the name is invalid, display a cute message:
+
+"উহু! তোমাকে তো চেনা চেনা লাগছে না! আবার চেষ্টা করো।"
+
+If valid, display:
+
+"ওহ! তোমাকে তো চেনা চেনা লাগছে! ভিতরে এসো।"
+
+Then perform a beautiful success transition into the flower ceremony.
+
+Important:
+This is a playful identity gate, not real authentication. Do not describe it as secure authentication. If actual private content protection is required, implement server-side authentication separately.
+
+SCENE 02 — THE FLOWER CEREMONY
+
+This is one of the most important features of the website.
+
+Display:
+
+"অমুর মনে হিমিকে উম্মাহহহহ্ 😘"
+
+Then introduce a series of flowers.
+
+Initial flower collection:
+
+1. কাঠগোলাপ
+2. ক্যামেলিয়া
+3. ভৃঙ্গরাজ
+4. বেলি
+5. গোলাপ
+6. শিউলি
+
+Each flower must have:
+
+- Its own illustration or high-quality image.
+- Its Bengali name.
+- A personalized Bengali message.
+- A receive button.
+
+Example:
+
+Flower: কাঠগোলাপ
+
+Message:
+"এই নাও তোমার জন্য কাঠগোলাপ।"
+
+Button:
+"গ্রহণ করো 🌸"
+
+After clicking the receive button:
+
+1. The flower gently scales down.
+2. It moves toward its designated location in the garden.
+3. A blooming animation plays.
+4. Small particles appear.
+5. The next flower fades in.
+
+Show a progress indicator:
+
+০১ / ০৬
+০২ / ০৬
+০৩ / ০৬
+
+Continue until all flowers have been received.
+
+Important interaction rules:
+
+- Each flower can only be received once.
+- Prevent duplicate clicks during animations.
+- Do not show the next flower until the previous interaction completes.
+- Maintain the correct flower order.
+- Provide touch-friendly controls on mobile.
+
+Add an optional personalized message for each flower. Keep these messages editable through a centralized data structure.
+
+SCENE 03 — MAGICAL GARDEN
+
+The garden must be a beautiful 2D illustrated fantasy garden.
+
+Use:
+
+- Soft pastel flowers.
+- Green grass.
+- Small plants.
+- Glowing fireflies.
+- Tiny butterflies.
+- Gentle moonlight.
+- Floating particles.
+- Dreamy lavender and pink atmosphere.
+
+Every flower received during the ceremony must bloom in a unique location.
+
+Do not use a generic bouquet as the primary presentation.
+
+The garden should gradually become more beautiful as flowers are received.
+
+After the final flower:
+
+Display:
+
+"দেখো, তোমার জন্য একটা ছোট্ট বাগান বানিয়ে ফেললাম!"
+
+Button:
+
+"আমার বাগানটা দেখি ♡"
+
+On clicking:
+
+- Expand the garden to full screen.
+- Animate all flowers gently.
+- Show a beautiful completion effect.
+
+Add a hidden Easter egg:
+
+If the user long-presses a specific flower, reveal:
+
+"সব ফুল তো তোমাকে দিলাম, এবার নিজের যত্নটাও একটু নিও।"
+
+Do not make the Easter egg mandatory.
+
+SCENE 04 — STORY MODE
+
+After completing the flower ceremony, begin the main story.
+
+Use cinematic chapter-based storytelling.
+
+Each chapter should have:
+
+- A distinctive visual background.
+- A chapter title.
+- A short introduction.
+- Smooth transitions.
+- A Next Chapter button.
+- A Back button.
+- Appropriate illustrations or personal photos.
+
+CHAPTER 01 — How It All Started
+
+Explore the beginning of the relationship.
+
+Use a cinematic timeline.
+
+Possible timeline entries:
+
+- The First Encounter
+- The First Conversation
+- The First Smile
+- The Moment I Realized
+- Today
+
+All dates and events must be editable.
+
+Never invent personal memories.
+
+CHAPTER 02 — Little Things About You
+
+Create interactive cards about her:
+
+- Her Smile
+- Her Eyes
+- Her Little Habits
+- Her Voice
+- Her Personality
+- Her Cute Moments
+
+Use card flip animations.
+
+On clicking a card, reveal a personal Bengali message.
+
+CHAPTER 03 — Our Little Memories
+
+Create a beautiful photo gallery.
+
+Use:
+
+- Polaroid cards.
+- Film-strip decorations.
+- Smooth image transitions.
+- Click-to-expand lightbox.
+- Image captions.
+- Optional dates.
+
+Use optimized images.
+
+Do not use placeholder photos that could be mistaken for real personal memories.
+
+CHAPTER 04 — Things I Never Said
+
+Create a cinematic emotional section.
+
+Use a darker background with subtle ambient visual effects.
+
+Display personal messages one at a time.
+
+Use gentle fade-in and typewriter effects.
+
+Do not force users to wait excessively for text to appear.
+
+CHAPTER 05 — Open When...
+
+Create interactive envelopes.
+
+Suggested envelope titles:
+
+- Open when you miss me.
+- Open when you're sad.
+- Open when you're angry.
+- Open when you can't sleep.
+- Open when you need a hug.
+
+Each envelope opens with a realistic but lightweight animation.
+
+Reveal a personalized Bengali letter inside.
+
+CHAPTER 06 — A Question for You
+
+Create a playful interactive question section.
+
+Example:
+
+"আমুর কোন ব্যাপারটা তোমার সবচেয়ে বেশি ভালো লাগে?"
+
+Possible answers:
+
+- তার বকবকানি
+- তার পাগলামি
+- তার ভালোবাসা
+- সবগুলোই! ❤️
+
+Display a different cute reaction for each answer.
+
+Do not make it feel like an examination.
+
+---
+
+5. HYBRID NAVIGATION SYSTEM
+
+After Story Mode is completed, display an Explore Dashboard.
+
+Message:
+
+"এতক্ষণ তো আমার গল্প শুনলে, এবার নিজের ইচ্ছামতো ঘুরে দেখো!"
+
+The dashboard must provide free navigation to all major sections.
+
+Dashboard cards:
+
+1. Our Garden
+2. Memories
+3. Secret Letters
+4. About You
+5. Things I Never Said
+6. Our Story
+
+Requirements:
+
+- A floating navigation bar.
+- A Home button.
+- An Explore button.
+- A progress indicator.
+- Smooth page transitions.
+- Working browser back navigation.
+- A clear active-section indicator.
+
+Story Mode should remain sequential initially.
+
+Explore Mode should allow users to visit sections in any order.
+
+Previously completed chapters should remain accessible.
+
+Do not unnecessarily lock content after Story Mode is complete.
+
+---
+
+6. SPECIAL INTERACTIVE FEATURES
+
+Implement these features as optional enhancements.
+
+A. Make a Wish
+
+Display a shooting star.
+
+Invite the user to make a wish.
+
+On tapping the screen:
+
+- Animate the star moving across the sky.
+- Reveal a short personalized message.
+
+B. Our Little Soundtrack
+
+Create a small music player.
+
+Features:
+
+- Play/pause.
+- Volume control.
+- Track selection.
+- Track title.
+- Optional background ambience.
+
+Do not autoplay audio without user interaction.
+
+Use only music that is licensed, public-domain, or original.
+
+C. Connect the Stars
+
+Display several glowing stars.
+
+Let the user connect them using touch or mouse input.
+
+Once connected, reveal a heart-shaped constellation.
+
+Display:
+
+"দেখো, আমাদের গল্পটাও এমন কিছু ছোট ছোট মুহূর্ত দিয়ে তৈরি।"
+
+---
+
+7. SURPRISE ENDING
+
+The ending must be unexpected.
+
+Do not reveal the final surprise before the user reaches the final stage.
+
+Unlock the surprise after all required story chapters have been completed.
+
+Display:
+
+"তোমাকে তো অনেক কিছুই দিলাম... কিন্তু একটা জিনিস এখনো বাকি।"
+
+Button:
+
+"দেখতে চাই!"
+
+After clicking:
+
+1. Fade the screen into a magical garden.
+2. Illuminate all previously received flowers.
+3. Animate flower petals moving toward the center.
+4. Form a glowing heart from the petals.
+5. Reveal a secret envelope.
+6. Open the envelope with a cinematic animation.
+7. Display the final personal surprise.
+
+The actual surprise content must be editable.
+
+Support:
+
+- Personal love letter.
+- Future promises.
+- Personal dedication.
+- Optional video or poem.
+
+Final screen:
+
+"The End?"
+
+"Not really. ♡"
+
+"Some stories are too beautiful to end."
+
+Signature:
+
+"ইতি, তোমার অমু। ❤️"
+
+The ending must feel warm, emotional, memorable, and personal.
+
+---
+
+8. RESPONSIVE DESIGN REQUIREMENTS
+
+This is a critical requirement.
+
+The website must be fully responsive on mobile phones and desktop computers.
+
+Use mobile-first CSS.
+
+Suggested breakpoints:
+
+- Small mobile: up to 360px.
+- Standard mobile: 361–480px.
+- Large mobile: 481–767px.
+- Tablet: 768–1023px.
+- Desktop: 1024px and above.
+- Large desktop: 1440px and above.
+
+Mobile requirements:
+
+- Touch-friendly buttons.
+- Minimum 44px interactive targets.
+- No hover-dependent functionality.
+- Vertical layout where appropriate.
+- Readable Bengali typography.
+- Optimized images.
+- Reduced particle count.
+- Lightweight animations.
+- No horizontal overflow.
+- Appropriate safe-area handling.
+- Proper mobile navigation.
+
+Desktop requirements:
+
+- Full-screen cinematic layouts.
+- More expansive visual compositions.
+- Richer decorative elements.
+- Hover interactions.
+- Larger memory galleries.
+- Appropriate maximum content widths.
+
+The mobile experience must not feel like a compressed desktop website.
+
+Every section must be independently tested at mobile and desktop sizes.
+
+---
+
+9. TECHNICAL ARCHITECTURE
+
+Preferred stack:
+
+- HTML5
+- CSS3
+- Vanilla JavaScript ES6+
+- GSAP
+- GSAP ScrollTrigger
+- SVG
+- Howler.js (optional)
+
+Do not introduce React, Next.js, or other frameworks unless there is a clear technical reason.
+
+Use a modular architecture.
+
+Suggested project structure:
+
+amu-for-himi/
+├── index.html
+├── assets/
+│   ├── images/
+│   │   ├── flowers/
+│   │   ├── memories/
+│   │   ├── backgrounds/
+│   │   └── illustrations/
+│   ├── audio/
+│   └── fonts/
+├── css/
+│   ├── main.css
+│   ├── animations.css
+│   ├── garden.css
+│   └── responsive.css
+├── js/
+│   ├── app.js
+│   ├── verification.js
+│   ├── flower-ceremony.js
+│   ├── garden.js
+│   ├── navigation.js
+│   ├── chapters.js
+│   └── surprise.js
+└── data/
+├── flowers.js
+├── memories.js
+└── letters.js
+
+Use a centralized application state.
+
+Example state:
+
+{
+currentScene: "intro",
+verified: false,
+acceptedFlowers: [],
+gardenCompleted: false,
+storyCompleted: false,
+unlockedSections: [],
+surpriseUnlocked: false
+}
+
+Implement clean and reusable functions.
+
+Important functions:
+
+- showScene()
+- fadeTransition()
+- verifyIdentity()
+- receiveFlower()
+- bloomFlower()
+- completeGarden()
+- navigateTo()
+- unlockChapter()
+- showSurprise()
+
+Use a centralized data structure for editable content.
+
+Never duplicate the same UI logic unnecessarily.
+
+---
+
+10. PERFORMANCE AND ACCESSIBILITY
+
+Performance:
+
+- Optimize all images.
+- Prefer WebP and AVIF.
+- Lazy-load non-critical images.
+- Avoid unnecessary DOM updates.
+- Avoid excessive particle effects.
+- Use CSS transforms and opacity for animations.
+- Clean up animation listeners when leaving scenes.
+- Avoid memory leaks.
+- Test on low-end Android devices.
+
+Accessibility:
+
+- Semantic HTML.
+- Proper input labels.
+- Keyboard navigation.
+- Visible focus indicators.
+- Appropriate color contrast.
+- Descriptive image alt text.
+- Reduced-motion support.
+- Screen-reader-friendly interactive elements.
+
+All interactions must work using both mouse and touch.
+
+---
+
+11. PRIVACY
+
+This is intended as a private website for one person.
+
+Requirements:
+
+- Do not expose personal content through search indexing.
+- Add appropriate noindex metadata.
+- Avoid displaying personal content on the initial landing screen.
+- Do not put real secrets or private credentials in client-side JavaScript.
+- Explain that name-based verification is only a playful gate.
+- If genuine privacy is required, implement server-side authentication or a protected hosting layer.
+- Do not store passwords in localStorage.
+- Use HTTPS.
+
+An unlisted URL and noindex metadata alone do not provide actual access control.
+
+---
+
+12. CONTENT MANAGEMENT
+
+All personal content should be easy to edit.
+
+Create centralized data files for:
+
+- Flower names and messages.
+- Flower images.
+- Personal memories.
+- Timeline events.
+- Compliments.
+- Secret letters.
+- Questions and responses.
+- Final surprise.
+
+Use clear comments to identify where the developer should insert personal information.
+
+Never invent actual dates, photographs, relationship milestones, or personal stories.
+
+Where personal information is unavailable, use clearly labeled editable placeholders.
+
+---
+
+13. DEVELOPMENT WORKFLOW
+
+Do not attempt to build the entire website in one unstructured code block.
+
+Work in these phases:
+
+Phase 1:
+Create the design system, project structure, and responsive base layout.
+
+Phase 2:
+Implement cinematic opening and identity verification.
+
+Phase 3:
+Implement flower ceremony and flower collection state.
+
+Phase 4:
+Implement the magical garden and bloom animations.
+
+Phase 5:
+Implement story chapters and their interactions.
+
+Phase 6:
+Implement hybrid navigation and Explore Dashboard.
+
+Phase 7:
+Implement special interactive features.
+
+Phase 8:
+Implement surprise ending.
+
+Phase 9:
+Optimize, test, and fix responsive issues.
+
+At the end of each phase:
+
+- Explain what was implemented.
+- List modified files.
+- Identify any remaining tasks.
+- Test the interactions.
+- Confirm mobile and desktop behavior.
+
+If a feature cannot be implemented exactly as specified, explain why and provide the closest practical alternative.
+
+Do not claim a feature is working unless it has actually been implemented and tested.
+
+---
+
+14. FINAL QUALITY EXPECTATIONS
+
+The final website should feel like a professionally designed interactive romantic experience.
+
+It should not look like:
+
+- A generic template.
+- A basic login page.
+- A static photo gallery.
+- A childish Valentine's Day greeting.
+- A collection of unrelated animations.
+
+It should feel like:
+
+- A cinematic romantic short film.
+- An interactive storybook.
+- A magical flower garden.
+- A personal digital love letter.
+
+Prioritize emotional storytelling, visual consistency, smooth interactions, performance, and responsive design.
+
+The most important principle:
+
+Every animation, flower, message, transition, and interaction should feel intentional.
+
+The website should communicate one simple idea:
+
+"অমু এই ছোট্ট পৃথিবীটা শুধু হিমির জন্যই তৈরি করেছে।"
+
+Start by presenting the proposed architecture and design system, then implement Phase 1. Do not skip planning, and do not generate fake personal memories or content.

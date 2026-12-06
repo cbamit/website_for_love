@@ -1,0 +1,409 @@
+/* ==========================================================================
+   GLOBAL FADE-BASED ANIMATION SYSTEM & MOTION UTILITIES
+   ========================================================================== */
+
+/* Base fade states for CSS fallback and initial progressive reveal */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-scene) var(--ease-dreamy),
+    transform var(--dur-scene) var(--ease-dreamy);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Scene transition classes */
+.scene.is-entering {
+  opacity: 0;
+  transform: translateY(10px) scale(0.992);
+}
+
+.scene.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity var(--dur-scene) var(--ease-dreamy),
+    transform var(--dur-scene) var(--ease-dreamy);
+}
+
+.scene.is-exiting {
+  opacity: 0;
+  transform: scale(1.02);
+  transition:
+    opacity var(--dur-scene) var(--ease-gentle),
+    transform var(--dur-scene) var(--ease-gentle);
+}
+
+.scene.is-zooming-out {
+  opacity: 0;
+  transform: scale(1.055);
+  transition:
+    opacity var(--dur-scene) var(--ease-gentle),
+    transform var(--dur-scene) var(--ease-dreamy);
+}
+
+.story-panel.is-entering {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.story-panel.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 380ms var(--ease-dreamy),
+    transform 380ms var(--ease-dreamy);
+}
+
+.story-panel.is-exiting {
+  opacity: 0;
+  transition: opacity 240ms var(--ease-gentle);
+}
+
+/* Ambient keyframes (GPU-composited transform & opacity only) */
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(6px, -14px, 0);
+  }
+}
+
+@keyframes orbDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0) scale(1.06);
+  }
+}
+
+@keyframes heartPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes gentleShake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-7px, 0, 0);
+  }
+  40% {
+    transform: translate3d(6px, 0, 0);
+  }
+  60% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  80% {
+    transform: translate3d(3px, 0, 0);
+  }
+}
+
+@keyframes haloBreathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes flowerFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes flowerBloomPop {
+  0% {
+    opacity: 0.3;
+    transform: translate(-50%, -62%) scale(0.28) rotate(var(--flower-tilt, 0deg));
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -62%) scale(calc(var(--flower-scale, 1) * 1.18)) rotate(var(--flower-tilt, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -62%) scale(var(--flower-scale, 1)) rotate(var(--flower-tilt, 0deg));
+  }
+}
+
+@keyframes flowerSway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes bloomRingExpand {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.85);
+  }
+}
+
+@keyframes particleBurst {
+  0% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% + var(--px, 0px)), calc(-50% + var(--py, -24px)), 0) scale(0.2);
+  }
+}
+
+@keyframes grassSway {
+  0%,
+  100% {
+    transform: translate(-50%, -100%) rotate(-3deg);
+  }
+  50% {
+    transform: translate(-50%, -100%) rotate(3.5deg);
+  }
+}
+
+@keyframes fireflyDrift {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translate3d(0, 0, 0) scale(0.8);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(14px, -18px, 0) scale(1.15);
+  }
+  65% {
+    opacity: 0.55;
+    transform: translate3d(-10px, -28px, 0) scale(0.95);
+  }
+}
+
+@keyframes butterflyFlight {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  35% {
+    transform: translate3d(26px, -18px, 0) rotate(5deg);
+  }
+  70% {
+    transform: translate3d(8px, -30px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes butterflyFlutter {
+  0% {
+    transform: scaleX(1) scaleY(1);
+  }
+  100% {
+    transform: scaleX(0.45) scaleY(1.06);
+  }
+}
+
+@keyframes moteRise {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(8px, -26px, 0);
+  }
+}
+
+@keyframes gardenCompletionWash {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.38;
+  }
+}
+
+@keyframes fadeScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes caretBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.is-shaking {
+  animation: gentleShake 420ms var(--ease-gentle);
+}
+
+.ambient-orb--lavender {
+  animation: orbDrift 18s var(--ease-gentle) infinite;
+}
+
+.ambient-orb--blush {
+  animation: orbDrift 22s var(--ease-gentle) infinite reverse;
+}
+
+.ambient-star {
+  animation: starTwinkle var(--star-dur, 4.2s) var(--ease-gentle) var(--star-delay, 0s) infinite;
+}
+
+.ambient-particle {
+  animation: gentleFloat var(--particle-dur, 9s) var(--ease-gentle) var(--particle-delay, 0s) infinite;
+}
+
+.heart-accent {
+  display: inline-block;
+  color: var(--color-blush);
+  animation: heartPulse 2.8s var(--ease-gentle) infinite;
+}
+
+/* Hover enhancements ONLY for pointer devices with hover capability */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 34px rgba(244, 191, 203, 0.42), 0 12px 28px rgba(14, 15, 31, 0.55);
+  }
+
+  .btn-secondary:hover,
+  .btn-ghost:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-blush);
+    background: rgba(119, 114, 169, 0.3);
+  }
+
+  .glass-card.is-interactive:hover {
+    border-color: var(--border-blush);
+    transform: translateY(-3px);
+  }
+
+  .polaroid-card:hover {
+    transform: rotate(0deg) translateY(-4px);
+    box-shadow: 0 20px 42px rgba(6, 7, 18, 0.65);
+  }
+
+  .envelope-card:hover {
+    border-color: var(--border-blush);
+    transform: translateY(-2px);
+  }
+
+  .story-pill.is-unlocked:hover {
+    border-color: var(--color-blush);
+  }
+}
+
+/* ==========================================================================
+   PREFERS-REDUCED-MOTION ACCESSIBILITY OVERRIDE
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+  }
+
+  .ambient-orb,
+  .ambient-star,
+  .ambient-particle,
+  .heart-accent,
+  .ceremony-flower-art,
+  .meadow-flower-head,
+  .meadow-sparkle,
+  .garden-cloud--left,
+  .garden-cloud--right,
+  .garden-mote,
+  .garden-grass-tuft,
+  .garden-small-plant,
+  .garden-micro-blossom,
+  .garden-firefly,
+  .garden-butterfly,
+  .garden-butterfly__wings {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .reveal-item {
+    transform: none !important;
+  }
+
+  .scene.is-entering,
+  .scene.is-exiting,
+  .scene.is-zooming-out {
+    transform: none !important;
+  }
+
+  .flip-card__inner {
+    transition: none !important;
+  }
+
+  .envelope-flap {
+    transition: none !important;
+  }
+
+  .is-shaking {
+    animation: none !important;
+  }
+}

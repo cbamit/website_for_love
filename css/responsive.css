@@ -1,0 +1,258 @@
+/* ==========================================================================
+   MOBILE-FIRST RESPONSIVE BREAKPOINTS
+   Breakpoints per spec:
+   - Base:      <= 360px  (Small mobile)
+   - 361px+:    361–480px (Standard mobile)
+   - 481px+:    481–767px (Large mobile)
+   - 768px+:    768–1023px (Tablet)
+   - 1024px+:   1024–1439px (Desktop)
+   - 1440px+:   1440px+ (Large desktop)
+   ========================================================================== */
+
+/* Small Mobile (<= 360px) tuning — base styles already mobile-first */
+@media (max-width: 360px) {
+  .scene {
+    padding-inline: calc(var(--safe-left) + 0.75rem);
+  }
+
+  .glass-card,
+  .cream-card {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+  }
+
+  .btn {
+    width: 100%;
+    padding-inline: 1rem;
+  }
+
+  .opening-cta {
+    width: auto;
+    min-width: 210px;
+  }
+
+  .scene--garden {
+    padding:
+      calc(var(--safe-top) + 0.45rem)
+      calc(var(--safe-right) + 0.45rem)
+      calc(var(--safe-bottom) + 0.45rem)
+      calc(var(--safe-left) + 0.45rem);
+  }
+
+  .garden-stage--magical {
+    min-height: calc(100vh - 0.9rem);
+    min-height: calc(100dvh - 0.9rem);
+  }
+
+  .ceremony-progress__dots {
+    gap: 0.28rem;
+  }
+
+  .ceremony-progress__dot {
+    width: 7px;
+    height: 7px;
+  }
+}
+
+/* Standard Mobile (361px – 480px) */
+@media (min-width: 361px) {
+  .garden-moon-glow {
+    width: 78px;
+    height: 78px;
+  }
+}
+
+/* Large Mobile (481px – 767px) */
+@media (min-width: 481px) {
+  .scene {
+    padding:
+      calc(var(--safe-top) + var(--space-6))
+      calc(var(--safe-right) + var(--space-5))
+      calc(var(--safe-bottom) + var(--space-7))
+      calc(var(--safe-left) + var(--space-5));
+  }
+
+  .gate-card {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .about-cards-grid,
+  .polaroid-gallery,
+  .question-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .story-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Tablet (768px – 1023px) */
+@media (min-width: 768px) {
+  .glass-card,
+  .cream-card {
+    padding: var(--space-6);
+  }
+
+  .gate-card {
+    padding: var(--space-7) var(--space-6);
+  }
+
+  .opening-crest {
+    width: 68px;
+    height: 68px;
+  }
+
+  .ceremony-layout {
+    grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .ceremony-meadow-preview {
+    min-height: 410px;
+  }
+
+  .meadow-flower-node {
+    left: var(--spot-x-desktop, 50%);
+    top: var(--spot-y-desktop, 70%);
+    --flower-scale: var(--scale-desktop, 1);
+    --flower-tilt: var(--tilt-desktop, 0deg);
+    width: 64px;
+    height: 82px;
+  }
+
+  .meadow-flower-head {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 22px;
+  }
+
+  .meadow-flower-stem {
+    height: 30px;
+  }
+
+  .garden-actions {
+    flex-direction: row;
+    justify-content: center;
+    max-width: 520px;
+  }
+
+  .garden-story-btn {
+    width: auto;
+    min-width: 240px;
+  }
+
+  .garden-top-overlay {
+    padding-top: var(--space-5);
+  }
+
+  .garden-bottom-bar {
+    padding-bottom: var(--space-5);
+  }
+
+  .garden-cloud--left {
+    width: 210px;
+  }
+
+  .garden-cloud--right {
+    width: 190px;
+  }
+
+  .envelope-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .unsaid-sanctuary {
+    padding: var(--space-7) var(--space-6);
+  }
+
+  .ambient-orb--lavender {
+    width: 380px;
+    height: 380px;
+  }
+
+  .ambient-orb--blush {
+    width: 340px;
+    height: 340px;
+  }
+
+  .garden-moon-glow {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+/* Desktop (1024px – 1439px) */
+@media (min-width: 1024px) {
+  .scene {
+    padding:
+      calc(var(--safe-top) + var(--space-5))
+      calc(var(--safe-right) + var(--space-6))
+      calc(var(--safe-bottom) + var(--space-5))
+      calc(var(--safe-left) + var(--space-6));
+  }
+
+  .ambient-orb--lavender {
+    width: 480px;
+    height: 480px;
+  }
+
+  .ambient-orb--blush {
+    width: 420px;
+    height: 420px;
+  }
+
+  .ambient-orb--gold {
+    width: 280px;
+    height: 280px;
+  }
+
+  .garden-stage {
+    min-height: 70vh;
+  }
+
+  .garden-stage--magical {
+    min-height: calc(100vh - 2.2rem);
+    min-height: calc(100dvh - 2.2rem);
+  }
+
+  .scene--garden {
+    padding: 1.1rem;
+  }
+
+  .ceremony-meadow-preview {
+    min-height: 460px;
+  }
+
+  .ceremony-flower-stage {
+    width: 144px;
+    height: 144px;
+  }
+
+  .ceremony-flower-art {
+    width: 126px;
+    height: 126px;
+  }
+
+  .about-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .polaroid-gallery {
+    gap: var(--space-5);
+  }
+}
+
+/* Large Desktop (1440px+) */
+@media (min-width: 1440px) {
+  .scene-inner {
+    max-width: var(--container-xl);
+  }
+
+  .garden-stage--fullscreen {
+    min-height: 82vh;
+  }
+}

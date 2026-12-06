@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#17182D">
+
+  <!-- Privacy metadata: prevent search engine indexing or snippet caching -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="description" content="A private interactive digital experience.">
+
+  <title>অমুর মনে হিমি</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2317182D'/%3E%3Cpath d='M32 49s-15-9.6-15-20.2C17 22.8 21.8 18 27.6 18c3.2 0 5.4 1.6 4.4 4.1-1-2.5 1.2-4.1 4.4-4.1C42.2 18 47 22.8 47 28.8 47 39.4 32 49 32 49z' fill='%23F4BFCB'/%3E%3Ccircle cx='49' cy='16' r='3' fill='%23F5C982'/%3E%3C/svg%3E">
+
+  <!-- Typography: Cormorant Garamond, DM Sans, Caveat, Hind Siliguri & Noto Sans Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Sans:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Modular Stylesheets (Mobile-First Order) -->
+  <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/garden.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+
+  <!-- GSAP & ScrollTrigger (graceful Web Animations API fallback built into js/app.js if offline) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#scene-viewport">মূল অংশে যান</a>
+
+  <!-- Step 1 of Boot Sequence: Black Screen Curtain -->
+  <div id="boot-curtain" class="boot-curtain" aria-hidden="true"></div>
+
+  <!-- Persistent Atmospheric Backdrop -->
+  <div id="ambient-stage" class="ambient-stage" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--lavender"></div>
+    <div class="ambient-orb ambient-orb--blush"></div>
+    <div class="ambient-orb ambient-orb--gold"></div>
+    <div id="starfield-layer" class="starfield-layer"></div>
+  </div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Main Application Shell -->
+  <div class="app-shell">
+    <main id="scene-viewport" class="scene-viewport" tabindex="-1">
+
+      <!-- SCENE 00: Cinematic Opening -->
+      <section
+        id="scene-intro"
+        class="scene is-active"
+        data-scene="intro"
+        aria-labelledby="intro-title"
+      >
+        <div class="scene-inner">
+          <div class="opening-stage">
+            <div class="opening-halo" aria-hidden="true"></div>
+
+            <div class="opening-crest reveal-item" data-boot-step="text" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 2.5L13.9 8.6L20 10.5L13.9 12.4L12 18.5L10.1 12.4L4 10.5L10.1 8.6L12 2.5Z"
+                  stroke="#F5C982"
+                  stroke-width="1.35"
+                  stroke-linejoin="round"
+                  fill="rgba(244, 191, 203, 0.2)"
+                />
+                <circle cx="18.5" cy="5.5" r="1.2" fill="#F4BFCB" />
+              </svg>
+            </div>
+
+            <h1 id="intro-title" class="opening-quote reveal-item" data-boot-step="text">
+              A little something, from someone who thinks about you...
+            </h1>
+
+            <button
+              id="begin-btn"
+              type="button"
+              class="btn btn-primary opening-cta reveal-item"
+              data-boot-step="controls"
+            >
+              Let's Begin <span class="heart-accent" aria-hidden="true">♡</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 01: Identity Verification (Playful Romantic Gate) -->
+      <section
+        id="scene-verification"
+        class="scene"
+        data-scene="verification"
+        aria-labelledby="verification-heading"
+        hidden
+      >
+        <div class="scene-inner scene-inner--narrow">
+          <article id="gate-card" class="glass-card gate-card">
+            <div class="gate-crest reveal-item" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 20.2C12 20.2 4.5 15.2 4.5 9.6C4.5 6.8 6.7 4.7 9.2 4.7C10.8 4.7 11.7 5.5 12 6.3C12.3 5.5 13.2 4.7 14.8 4.7C17.3 4.7 19.5 6.8 19.5 9.6C19.5 15.2 12 20.2 12 20.2Z"
+                  stroke="#F4BFCB"
+                  stroke-width="1.5"
+                  fill="rgba(244, 191, 203, 0.14)"
+                />
+                <circle cx="12" cy="11.2" r="1.4" fill="#F5C982" />
+              </svg>
+            </div>
+
+            <span class="chapter-eyebrow reveal-item">Scene 01 &bull; Heart's Gate</span>
+
+            <h2 id="verification-heading" class="gate-prompt font-bn reveal-item">
+              <span class="gate-prompt__line">এটা অমুর মন,</span>
+              <span class="gate-prompt__line">যেকেউ ঢুকতে পারবে না।</span>
+              <span class="gate-prompt__question">আগে বলো তুমি কে গো?</span>
+            </h2>
+
+            <form id="verification-form" class="gate-form reveal-item" novalidate>
+              <label for="identity-input" class="sr-only">তোমার নাম</label>
+              <input
+                id="identity-input"
+                name="identityName"
+                type="text"
+                class="field-input gate-input"
+                placeholder="তোমার নাম লিখো..."
+                autocomplete="off"
+                autocapitalize="words"
+                spellcheck="false"
+                enterkeyhint="done"
+                aria-describedby="verification-feedback"
+              >
+              <button id="identity-submit" type="submit" class="btn btn-primary gate-submit">
+                প্রবেশ করো
+              </button>
+              <p
+                id="verification-feedback"
+                class="gate-feedback font-bn"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <!-- SCENE 02: The Flower Ceremony -->
+      <section
+        id="scene-ceremony"
+        class="scene"
+        data-scene="ceremony"
+        aria-labelledby="ceremony-heading"
+        hidden
+      >
+        <div class="scene-inner ceremony-shell">
+          <header class="ceremony-header reveal-item">
+            <span class="chapter-eyebrow">Scene 02 &bull; The Flower Ceremony</span>
+            <h2 id="ceremony-heading" class="ceremony-greeting font-bn">
+              অমুর মনে হিমিকে উম্মাহহহহ্ 😘
+            </h2>
+          </header>
+
+          <div class="ceremony-layout">
+            <!-- Active Offering Stage / Post-Ceremony Completion Card -->
+            <div class="ceremony-stage-col">
+              <article id="ceremony-card" class="glass-card ceremony-card reveal-item" aria-live="polite">
+                <div class="ceremony-progress">
+                  <span id="ceremony-progress-text" class="ceremony-progress__count font-bn">০১ / ১১</span>
+                  <div id="ceremony-progress-dots" class="ceremony-progress__dots" aria-hidden="true"></div>
+                </div>
+
+                <div id="ceremony-active-view" class="ceremony-flower-view">
+                  <div id="ceremony-flower-stage" class="ceremony-flower-stage">
+                    <div id="ceremony-flower-aura" class="ceremony-flower-aura" aria-hidden="true"></div>
+                    <div id="ceremony-flower-art" class="ceremony-flower-art"></div>
+                  </div>
+
+                  <div class="ceremony-copy">
+                    <span id="ceremony-flower-en" class="ceremony-flower-en font-ui"></span>
+                    <h3 id="ceremony-flower-name" class="ceremony-flower-name font-bn"></h3>
+                    <p id="ceremony-flower-msg" class="ceremony-flower-msg font-bn"></p>
+                    <p id="ceremony-flower-note" class="ceremony-flower-note font-bn" hidden></p>
+                  </div>
+
+                  <button id="ceremony-receive-btn" type="button" class="btn btn-primary ceremony-receive-btn">
+                    গ্রহণ করো 🌸
+                  </button>
+                </div>
+
+                <div id="ceremony-complete-view" class="ceremony-complete-view" hidden>
+                  <div class="ceremony-complete-crest" aria-hidden="true">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M12 3.2C13.6 6.2 16 7.8 18.8 8.4C16.2 10.6 15.6 13.5 16.5 16.5C13.8 15 11.4 15.2 9.2 16.8C9.8 13.8 8.6 11 5.8 9C8.8 8.2 10.6 6.3 12 3.2Z"
+                        fill="rgba(244, 191, 203, 0.35)"
+                        stroke="#F5C982"
+                        stroke-width="1.35"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="12" cy="11.2" r="2" fill="#F5C982" />
+                    </svg>
+                  </div>
+                  <h3 id="ceremony-complete-heading" class="ceremony-complete-heading font-bn">
+                    দেখো, তোমার জন্য একটা ছোট্ট বাগান বানিয়ে ফেললাম!
+                  </h3>
+                  <button id="ceremony-garden-btn" type="button" class="btn btn-primary ceremony-garden-btn">
+                    আমার বাগানটা দেখি ♡
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <!-- Live Growing Garden Destination Canvas -->
+            <div class="ceremony-meadow-col reveal-item">
+              <div
+                id="ceremony-garden-preview"
+                class="garden-stage ceremony-meadow-preview"
+                data-bloom-count="0"
+                role="region"
+                aria-label="বাগানে প্রস্ফুটিত ফুলের দৃশ্য"
+              >
+                <div class="garden-moon-glow" aria-hidden="true"></div>
+                <div class="garden-meadow-horizon" aria-hidden="true"></div>
+                <div id="ceremony-meadow-sparkles" class="garden-firefly-layer" aria-hidden="true"></div>
+                <div id="ceremony-meadow-flowers" class="ceremony-meadow-flowers"></div>
+                <p id="ceremony-meadow-status" class="ceremony-meadow-caption font-bn">
+                  প্রতিটি ফুল গ্রহণের সাথে সাথে বাগানে ফুটে উঠবে...
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 03: Magical Garden -->
+      <section
+        id="scene-garden"
+        class="scene scene--garden"
+        data-scene="garden"
+        aria-labelledby="garden-heading"
+        hidden
+      >
+        <div class="scene-inner garden-scene-shell">
+          <div
+            id="magical-garden-stage"
+            class="garden-stage garden-stage--magical"
+            role="region"
+            aria-label="হিমির জন্য তৈরি স্বপ্নময় ফুলের বাগান"
+          >
+            <!-- Sky, Moon, Mist & Twinkling Stars -->
+            <div class="garden-atmosphere" aria-hidden="true"></div>
+            <div class="garden-moon-glow" aria-hidden="true"></div>
+            <svg class="garden-cloud garden-cloud--left" viewBox="0 0 180 60" aria-hidden="true">
+              <path d="M18 46 Q42 18 74 30 Q98 10 130 28 Q158 22 170 46 Z" fill="rgba(180, 175, 220, 0.14)" />
+            </svg>
+            <svg class="garden-cloud garden-cloud--right" viewBox="0 0 160 56" aria-hidden="true">
+              <path d="M10 44 Q38 14 68 28 Q94 12 124 26 Q145 24 152 44 Z" fill="rgba(244, 191, 203, 0.12)" />
+            </svg>
+            <div id="garden-motes-layer" class="garden-motes-layer" aria-hidden="true"></div>
+
+            <!-- Layered Rolling Hills & Illustrated Meadow -->
+            <div class="garden-hill-back" aria-hidden="true"></div>
+            <div class="garden-meadow-horizon" aria-hidden="true"></div>
+            <div id="garden-flora-layer" class="garden-flora-layer" aria-hidden="true"></div>
+
+            <!-- Unique Hero Flowers Layer -->
+            <div id="garden-flowers-layer" class="garden-flowers-layer"></div>
+
+            <!-- Glowing Fireflies & Tiny Animated Butterflies -->
+            <div id="garden-firefly-layer" class="garden-firefly-layer" aria-hidden="true"></div>
+            <div id="garden-butterfly-layer" class="garden-butterfly-layer" aria-hidden="true"></div>
+
+            <!-- Completion Bloom Shimmer -->
+            <div id="garden-completion-fx" class="garden-completion-fx" aria-hidden="true"></div>
+
+            <!-- Floating Top Header & Flower Message Toast -->
+            <header class="garden-top-overlay">
+              <span class="chapter-eyebrow">Scene 03 &bull; Magical Garden</span>
+              <h2 id="garden-heading" class="garden-title-bn font-bn">
+                তোমার জন্য সাজানো ছোট্ট বাগান
+              </h2>
+              <div
+                id="garden-flower-toast"
+                class="garden-flower-toast font-bn"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+            </header>
+
+            <!-- Floating Bottom Controls -->
+            <div class="garden-bottom-bar">
+              <p class="garden-hint font-bn">যেকোনো ফুল ছুঁয়ে তার কথা জেনে নাও ✨</p>
+              <div class="garden-actions">
+                <button
+                  id="garden-story-btn"
+                  type="button"
+                  class="btn btn-primary garden-story-btn"
+                >
+                  আমাদের গল্পে চলো <span class="heart-accent" aria-hidden="true">♡</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-ghost garden-back-btn"
+                  data-goto-scene="ceremony"
+                >
+                  ← ফুলের পর্ব
+                </button>
+              </div>
+            </div>
+
+            <!-- Hidden Long-Press Easter Egg Card (Optional) -->
+            <div
+              id="garden-easter-egg"
+              class="garden-easter-egg"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="easter-egg-message"
+              hidden
+            >
+              <div class="cream-card garden-easter-egg__card">
+                <span class="garden-easter-egg__badge" aria-hidden="true">🌹</span>
+                <p id="easter-egg-message" class="garden-easter-egg__text font-bn"></p>
+                <button
+                  id="easter-egg-close"
+                  type="button"
+                  class="btn btn-primary garden-easter-egg__close"
+                >
+                  আচ্ছা ♡
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 04: Story Mode (Chapters 01 - 06) -->
+      <section
+        id="scene-story"
+        class="scene scene--story"
+        data-scene="story"
+        data-active-chapter="1"
+        aria-labelledby="story-chapter-title"
+        hidden
+      >
+        <div class="scene-inner story-shell">
+          <!-- Top Chapter Progress & Accessible Jump Pills -->
+          <div class="story-topbar reveal-item">
+            <span id="story-progress-label" class="story-progress-label font-bn">অধ্যায় ০১ / ০৬</span>
+            <div id="story-chapter-pills" class="story-chapter-pills" role="tablist" aria-label="গল্পের অধ্যায়সমূহ"></div>
+          </div>
+
+          <!-- Dynamic Chapter Stage Container -->
+          <article id="story-stage" class="glass-card story-stage reveal-item">
+            <header class="story-header">
+              <span id="story-chapter-eyebrow" class="chapter-eyebrow">Chapter 01</span>
+              <h2 id="story-chapter-title" class="story-chapter-title font-bn"></h2>
+              <p id="story-chapter-intro" class="story-chapter-intro font-bn"></p>
+            </header>
+
+            <!-- Chapter Panels -->
+            <div id="story-panels" class="story-panels">
+              <!-- CHAPTER 01: Timeline -->
+              <div id="story-panel-1" class="story-panel" data-chapter-panel="1">
+                <ol id="timeline-list" class="timeline-list"></ol>
+              </div>
+
+              <!-- CHAPTER 02: Flip Cards -->
+              <div id="story-panel-2" class="story-panel" data-chapter-panel="2" hidden>
+                <div id="about-cards-grid" class="about-cards-grid"></div>
+              </div>
+
+              <!-- CHAPTER 03: Film-Strip Polaroid Memories -->
+              <div id="story-panel-3" class="story-panel" data-chapter-panel="3" hidden>
+                <div class="film-strip-frame">
+                  <div class="film-strip-perforations" aria-hidden="true"></div>
+                  <div id="polaroid-gallery" class="polaroid-gallery"></div>
+                  <div class="film-strip-perforations" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <!-- CHAPTER 04: Things I Never Said -->
+              <div id="story-panel-4" class="story-panel" data-chapter-panel="4" hidden>
+                <div class="unsaid-sanctuary">
+                  <div class="unsaid-ambient" aria-hidden="true"></div>
+                  <span id="unsaid-counter" class="unsaid-counter font-bn">০১ / ০৪</span>
+                  <blockquote id="unsaid-quote-box" class="unsaid-quote font-bn" aria-live="polite"></blockquote>
+                  <div class="unsaid-controls">
+                    <button id="unsaid-prev-btn" type="button" class="btn btn-ghost">← আগের কথা</button>
+                    <button id="unsaid-skip-btn" type="button" class="btn btn-secondary" hidden>পুরোটা দেখাও</button>
+                    <button id="unsaid-next-btn" type="button" class="btn btn-secondary">পরের কথা →</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CHAPTER 05: Open When Envelopes -->
+              <div id="story-panel-5" class="story-panel" data-chapter-panel="5" hidden>
+                <div id="envelope-grid" class="envelope-grid"></div>
+                <article id="envelope-reader" class="cream-card envelope-reader" aria-live="polite" hidden>
+                  <div class="envelope-reader__head">
+                    <div>
+                      <span id="envelope-reader-en" class="envelope-reader__en font-ui"></span>
+                      <h3 id="envelope-reader-bn" class="envelope-reader__bn font-bn"></h3>
+                    </div>
+                    <button id="envelope-reader-close" type="button" class="btn btn-secondary envelope-reader__close" aria-label="চিঠি বন্ধ করো">
+                      ✕
+                    </button>
+                  </div>
+                  <p id="envelope-reader-body" class="envelope-reader__body font-bn"></p>
+                </article>
+              </div>
+
+              <!-- CHAPTER 06: Playful Question -->
+              <div id="story-panel-6" class="story-panel" data-chapter-panel="6" hidden>
+                <div class="question-stage">
+                  <h3 id="question-prompt" class="question-prompt font-bn"></h3>
+                  <div id="question-options" class="question-options"></div>
+                  <div id="question-reaction" class="question-reaction font-bn" role="status" aria-live="polite" hidden></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chapter Footer Controls -->
+            <footer class="story-footer">
+              <button id="story-prev-btn" type="button" class="btn btn-ghost">
+                ← বাগানে ফিরে যাও
+              </button>
+              <button id="story-next-btn" type="button" class="btn btn-primary">
+                পরবর্তী অধ্যায় →
+              </button>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Chapter 03 Polaroid Lightbox Modal -->
+        <div
+          id="memory-lightbox"
+          class="memory-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="lightbox-caption"
+          hidden
+        >
+          <div class="memory-lightbox__backdrop" data-lightbox-close></div>
+          <div class="memory-lightbox__dialog cream-card">
+            <button
+              id="lightbox-close-btn"
+              type="button"
+              class="btn btn-secondary memory-lightbox__close"
+              aria-label="ছবি বন্ধ করো"
+              data-lightbox-close
+            >
+              ✕
+            </button>
+            <div id="lightbox-media" class="memory-lightbox__media"></div>
+            <div class="memory-lightbox__meta">
+              <p id="lightbox-caption" class="memory-lightbox__caption font-bn"></p>
+              <span id="lightbox-date" class="memory-lightbox__date font-bn"></span>
+            </div>
+            <div class="memory-lightbox__nav">
+              <button id="lightbox-prev-btn" type="button" class="btn btn-secondary" aria-label="আগের স্মৃতি">←</button>
+              <button id="lightbox-next-btn" type="button" class="btn btn-secondary" aria-label="পরের স্মৃতি">→</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 05: Explore Dashboard Placeholder (Implemented in Phase 6) -->
+      <section
+        id="scene-explore"
+        class="scene"
+        data-scene="explore"
+        aria-labelledby="explore-heading"
+        hidden
+      >
+        <div class="scene-inner">
+          <div class="glass-card stage-preview-card">
+            <span class="chapter-eyebrow">Hybrid Navigation &bull; Upcoming in Phase 6</span>
+            <h2 id="explore-heading" class="hero-title-bn" style="font-size: var(--text-2xl);">
+              এক্সপ্লোর ড্যাশবোর্ড
+            </h2>
+            <p class="stage-preview-card__note">
+              সব গল্প শেষ হওয়ার পর ফ্লোটিং নেভিগেশনসহ মুক্ত বিচরণের ড্যাশবোর্ড এখানে সক্রিয় হবে।
+            </p>
+            <button type="button" class="btn btn-secondary" data-goto-scene="story">
+              ← গল্পে ফিরে যাও
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 06: Surprise Ending Placeholder (Implemented in Phase 8) -->
+      <section
+        id="scene-surprise"
+        class="scene"
+        data-scene="surprise"
+        aria-labelledby="surprise-heading"
+        hidden
+      >
+        <div class="scene-inner scene-inner--narrow">
+          <div class="glass-card stage-preview-card">
+            <span class="chapter-eyebrow">Finale &bull; Upcoming in Phase 8</span>
+            <h2 id="surprise-heading" class="hero-title-bn" style="font-size: var(--text-2xl);">
+              শেষ সারপ্রাইজ পর্ব
+            </h2>
+            <p class="stage-preview-card__note">
+              সব অধ্যায় সম্পন্ন হওয়ার পর গোপন সারপ্রাইজ ও চূড়ান্ত সমাপ্তি এখানে প্রকাশিত হবে।
+            </p>
+            <button type="button" class="btn btn-secondary" data-goto-scene="garden">
+              ← বাগানে ফিরে যাও
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Hybrid Navigation Bar (Remains hidden until Phase 6 / Story Completion) -->
+    <nav id="floating-nav" class="floating-nav" aria-label="প্রধান নেভিগেশন" hidden></nav>
+  </div>
+</body>
+</html>
