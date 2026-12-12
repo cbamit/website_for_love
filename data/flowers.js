@@ -8,7 +8,7 @@
  */
 
 export const CEREMONY_CONFIG = {
-  greetingBn: "অমুর মনে হিমিকে উম্মাহহহহ্ 😘",
+  greetingBn: "আমার মনে হিমিকে উম্মাহহহহ্ 😘",
   subtitleEn: "Scene 02 — The Flower Ceremony",
   totalBn: "১১",
   completionHeadingBn: "দেখো, তোমার জন্য একটা ছোট্ট বাগান বানিয়ে ফেললাম!",

@@ -30,7 +30,7 @@ export const IDENTITY_GATE = {
   submitButtonBn: "প্রবেশ করো",
   acceptedNames: ["Ador", "Mariya", "Camelia", "Frangipani", "Himi"],
   invalidMessageBn: "উহু! তোমাকে তো চেনা চেনা লাগছে না! আবার চেষ্টা করো।",
-  validMessageBn: "ওহ! তোমাকে তো চেনা চেনা লাগছে! ভিতরে এসো।"
+  validMessageBn: "ওহ! তোমাকে স্বাগতম হিমি! ভিতরে এসো।"
 };
 
 export const ABOUT_YOU_CHAPTER = {
